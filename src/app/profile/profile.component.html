@@ -1,0 +1,11 @@
+<div *ngIf="isLoggedIn(); else notLoggedIn" class="profile-container">
+  <h2>Welcome, dear customer! 👋</h2>
+  <p>We’re glad to have you here.</p>
+
+  <button (click)="signOut()" class="signout-button">Sign Out</button>
+</div>
+
+<ng-template #notLoggedIn>
+  <p>You are not logged in.</p>
+  <a routerLink="/login">Go to Login</a>
+</ng-template>

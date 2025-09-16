@@ -1,0 +1,194 @@
+<div class="form-container">
+  <div class="form-box login-box" *ngIf="!showRegistrationForm">
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div>
+        <label>Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+        />
+        <small
+          *ngIf="
+            loginForm.get('email')?.invalid && loginForm.get('email')?.touched
+          "
+        >
+          Please enter a valid email.
+        </small>
+      </div>
+
+      <div>
+        <label>Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        <small
+          *ngIf="
+            loginForm.get('password')?.invalid &&
+            loginForm.get('password')?.touched
+          "
+        >
+          Password is required.
+        </small>
+      </div>
+
+      <div *ngIf="loginError" class="error">{{ loginError }}</div>
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+      <p>
+        Not registered?
+        <a href="javascript:void(0)" (click)="showRegistrationForm = true"
+          >Register here</a
+        >
+      </p>
+    </form>
+  </div>
+
+  <div class="form-box registration-box" *ngIf="showRegistrationForm">
+    <h2>Register</h2>
+    <form [formGroup]="registrationForm" (ngSubmit)="register()">
+      <div>
+        <label>First Name</label>
+        <input type="text" formControlName="firstName" placeholder="John" />
+        <small
+          *ngIf="registrationForm.get('firstName')?.errors?.['required'] && registrationForm.get('firstName')?.touched"
+        >
+          First name is required.
+        </small>
+      </div>
+
+      <div>
+        <label>Last Name</label>
+        <input type="text" formControlName="lastName" placeholder="Doe" />
+        <small
+          *ngIf="registrationForm.get('lastName')?.errors?.['required'] && registrationForm.get('lastName')?.touched"
+        >
+          Last name is required.
+        </small>
+      </div>
+
+      <div>
+        <label>Age</label>
+        <input type="number" formControlName="age" placeholder="30" />
+        <small
+          *ngIf="registrationForm.get('age')?.errors?.['required'] && registrationForm.get('age')?.touched"
+        >
+          Age is required.
+        </small>
+        <small
+          *ngIf="registrationForm.get('age')?.errors?.['min'] && registrationForm.get('age')?.touched"
+        >
+          Age must be at least 18.
+        </small>
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="john@doe.com"
+        />
+        <small
+          *ngIf="registrationForm.get('email')?.errors?.['required'] && registrationForm.get('email')?.touched"
+        >
+          Email is required.
+        </small>
+        <small
+          *ngIf="registrationForm.get('email')?.errors?.['email'] && registrationForm.get('email')?.touched"
+        >
+          Invalid email format.
+        </small>
+      </div>
+
+      <div>
+        <label>Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="badpass123"
+        />
+        <small
+          *ngIf="registrationForm.get('password')?.errors?.['required'] && registrationForm.get('password')?.touched"
+        >
+          Password is required.
+        </small>
+        <small
+          *ngIf="registrationForm.get('password')?.errors?.['minlength'] && registrationForm.get('password')?.touched"
+        >
+          Password must be at least 6 characters.
+        </small>
+      </div>
+
+      <div>
+        <label>Confirm Password</label>
+        <input
+          type="password"
+          formControlName="passwordConfirm"
+          placeholder="badpass123"
+        />
+        <small
+          *ngIf="registrationForm.get('passwordConfirm')?.errors?.['required'] && registrationForm.get('passwordConfirm')?.touched"
+        >
+          Confirm password is required.
+        </small>
+        <small
+          *ngIf="registrationForm.errors?.['passwordMismatch'] && registrationForm.get('passwordConfirm')?.touched"
+        >
+          Passwords do not match.
+        </small>
+      </div>
+
+      <div>
+        <label>Phone</label>
+        <input
+          type="text"
+          formControlName="phone"
+          placeholder="+995599123456"
+        />
+      </div>
+
+      <div>
+        <label>Address</label>
+        <input type="text" formControlName="address" placeholder="somewhere" />
+      </div>
+
+      <div>
+        <label>ZIP</label>
+        <input type="text" formControlName="zipcode" placeholder="0178" />
+      </div>
+
+      <div>
+        <input type="hidden" formControlName="avatar" />
+      </div>
+
+      <div>
+        <label for="gender">Gender</label>
+        <select id="gender" formControlName="gender">
+          <option value="">Select a gender</option>
+          <option value="MALE">MALE</option>
+          <option value="FEMALE">FEMALE</option>
+          <option value="OTHER">OTHER</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="registrationForm.invalid">
+        Register
+      </button>
+
+      <div *ngIf="registrationSuccess" class="success">
+        Registration successful! Redirecting...
+      </div>
+      <div *ngIf="registrationError" class="error">{{ registrationError }}</div>
+
+      <p>
+        Already have an account?
+        <a href="javascript:void(0)" (click)="showRegistrationForm = false"
+          >Sign In</a
+        >
+      </p>
+    </form>
+  </div>
+</div>

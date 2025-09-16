@@ -1,0 +1,113 @@
+<div class="search-box-no-position">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    class="search-icon"
+  >
+    <path
+      fill-rule="evenodd"
+      d="M10.5 3.75a6.75 6.75 0 100 13.5 6.75 6.75 0 000-13.5zM2.25 10.5a8.25 8.25 0 1114.59 5.28l4.69 4.69a.75.75 0 11-1.06 1.06l-4.69-4.69A8.25 8.25 0 012.25 10.5z"
+      clip-rule="evenodd"
+    />
+  </svg>
+  <input
+    type="text"
+    id="search-input"
+    placeholder="Search menu items"
+    [(ngModel)]="searchTerm"
+    (input)="updateSearchTerm($event)"
+  />
+</div>
+
+<div class="menu-filter">
+  <div class="category-filters">
+    <button
+      *ngFor="let category of categories"
+      (click)="setActiveCategory(category)"
+      [class.active]="activeCategory === category"
+      class="category-filter"
+      [attr.data-category]="category"
+    >
+      {{ category }}
+    </button>
+  </div>
+
+  <div class="other-filters-box">
+    <div class="filter-line">
+      <label>
+        Nuts:
+        <input type="checkbox" id="nuts" [(ngModel)]="nutsFilter" />
+      </label>
+      <label>
+        Vegetarian:
+        <input type="checkbox" id="vegetarian" [(ngModel)]="vegetarianFilter" />
+      </label>
+      <label>
+        Spiciness:
+        <input
+          type="range"
+          id="spiciness"
+          min="0"
+          max="4"
+          [(ngModel)]="spicinessFilter"
+          (input)="updateSpicinessFilter($event)"
+        />
+      </label>
+
+      <div class="filter-buttons">
+        <button id="filter-button" (click)="filterMenuItems()">Filter</button>
+        <button id="reset-button" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="menu-items">
+  <app-menu-item
+    *ngFor="let item of menuItems"
+    [item]="item"
+    (itemClicked)="openPopup(item)"
+    (addToCartClicked)="addToCart(item, 1)"
+  >
+  </app-menu-item>
+</div>
+
+<div class="popup-overlay" *ngIf="showPopup" (click)="closePopup()"></div>
+
+<div class="popup" *ngIf="showPopup">
+  <button class="popup-close" (click)="closePopup()">×</button>
+  <div class="popup-content" *ngIf="selectedItem">
+    <h2>{{ selectedItem.name }}</h2>
+    <p>Price: {{ selectedItem.price }} ₾</p>
+    <img [src]="selectedItem.image" alt="{{ selectedItem.name }}" />
+
+    <form [formGroup]="quantityForm" class="quantity-form">
+      <div class="quantity-control">
+        <button type="button" (click)="decreaseQuantity()">-</button>
+        <span id="quantity">{{ quantityForm.value.quantity }}</span>
+        <button type="button" (click)="increaseQuantity()">+</button>
+      </div>
+
+      <button
+        type="button"
+        class="add-to-cart-btn"
+        (click)="
+          authService.isUserLoggedIn()
+            ? addToCart(selectedItem!, quantityForm.value.quantity)
+            : redirectToLogin()
+        "
+      >
+        Add to Cart
+      </button>
+    </form>
+  </div>
+</div>
+
+<div
+  class="add-to-cart-popup"
+  *ngIf="showAddToCartPopup"
+  (click)="closeAddToCartPopup()"
+>
+  ✓ Added to Cart
+</div>

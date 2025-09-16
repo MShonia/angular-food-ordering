@@ -1,0 +1,44 @@
+<div class="menu-item" (click)="onItemClick()">
+  <img [src]="item.image" alt="item.name" />
+  <h3>{{ item.name }}</h3>
+  <p>Price: {{ item.price }} GEL</p>
+
+  <p class="status-line">
+    Vegetarian
+    <i
+      class="fas"
+      [ngClass]="
+        item.vegeterian
+          ? 'fa-check-circle text-green'
+          : 'fa-times-circle text-red'
+      "
+    ></i>
+  </p>
+
+  <p class="status-line">
+    Nuts
+    <i
+      class="fas"
+      [ngClass]="
+        item.nuts ? 'fa-check-circle text-green' : 'fa-times-circle text-red'
+      "
+    ></i>
+  </p>
+
+  <p class="status-line">
+    Spiciness:
+    <ng-container *ngIf="item.spiciness > 0; else noSpice">
+      <i
+        class="fas fa-fire text-orange"
+        *ngFor="let n of [].constructor(item.spiciness)"
+      ></i>
+    </ng-container>
+    <ng-template #noSpice>
+      <i class="fas fa-times-circle text-red"></i>
+    </ng-template>
+  </p>
+
+  <button class="add-to-cart-menu" (click)="onAddToCartClick($event)">
+    Add to Cart
+  </button>
+</div>

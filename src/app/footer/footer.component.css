@@ -1,0 +1,95 @@
+* {
+  font-family: "Questrial", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-padding-top: 4rem;
+  scroll-behavior: smooth;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: rgb(12, 12, 12);
+}
+
+section {
+  padding: 80px 30px;
+  background-color: rgb(245, 238, 242);
+}
+
+button {
+  padding: 13px 40px;
+  border-radius: 0.3rem;
+  border-color: #edeae3;
+  background: rgba(165, 42, 42, 0.801);
+  font-weight: 900;
+}
+button a {
+  color: #edeae3;
+}
+
+.footer {
+  border-top: 1px solid #ccc3c3;
+  padding-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, auto));
+  gap: 2.5rem;
+  place-items: center;
+}
+.footer .footer-box h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.footer .footer-box p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+.footer .footer-box h3 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.footer .footer-box li a {
+  color: rgb(12, 12, 12);
+}
+.footer .footer-box li :hover {
+  color: rgba(165, 42, 42, 0.801);
+}
+.footer .social {
+  display: flex;
+  align-items: center;
+  -moz-column-gap: 0.5rem;
+       column-gap: 0.5rem;
+}
+.footer .social a .bx {
+  font-size: 24px;
+  color: rgb(12, 12, 12);
+  padding: 10px;
+  background: rgba(165, 42, 42, 0.801);
+  border-radius: 0.2rem;
+}
+.footer .social a :hover {
+  background: rgba(165, 42, 42, 0.801);
+  background-color: #dfc5a5;
+}
+.footer .contact {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+}
+.footer .contact span {
+  display: flex;
+}
+.footer .contact i {
+  font-size: 20px;
+  margin-right: 1rem;
+}
+
+.copyright {
+  padding: 20px;
+  text-align: center;
+  background-color: rgba(165, 42, 42, 0.801);
+}/*# sourceMappingURL=footer.component.css.map */

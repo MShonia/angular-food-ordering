@@ -1,0 +1,16 @@
+{
+    "HEADER": {
+      "TITLE": "Yammy Food",
+      "LI1": "Home",
+       "LI2": "Menu",
+        "LI3": "Cart",
+         "LI4": "Login",
+          "LI5": "Profile",
+          "LI6": "Sign Out"
+    },
+    "HOME": {
+      "TITLE": "Taste the Best, From Our Kitchen <br /> to Your Home."
+    }
+
+  }
+  

@@ -1,0 +1,86 @@
+/* Profile Container */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  margin: 50px auto; /* Center the profile container */
+  text-align: center;
+}
+
+/* Heading */
+.profile-container h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Subtext */
+.profile-container p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Sign Out Button */
+.signout-button {
+  padding: 12px 25px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 20px;
+}
+
+.signout-button:hover {
+  background-color: #218838;
+}
+
+.signout-button:focus {
+  outline: none;
+}
+
+.signout-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Not Logged In Message */
+.profile-container a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.profile-container a:hover {
+  text-decoration: underline;
+}
+
+/* Small screen adjustment */
+@media (max-width: 500px) {
+  .profile-container {
+    padding: 15px;
+    max-width: 90%;
+  }
+  .profile-container h2 {
+    font-size: 20px;
+  }
+  .profile-container p {
+    font-size: 14px;
+  }
+  .signout-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}/*# sourceMappingURL=profile.component.css.map */

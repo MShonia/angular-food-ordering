@@ -1,0 +1,131 @@
+<h1>Cart</h1>
+<div id="cartItems" *ngIf="cartItems.length > 0; else emptyCart">
+  <div class="cart-item" *ngFor="let cartItem of cartItems">
+    <img [src]="cartItem.item.image" alt="cartItem.item.name" width="100" />
+    <h2>{{ cartItem.item.name }}</h2>
+    <p>Price: {{ cartItem.item.price }} GEL</p>
+
+    <div class="quantity-control">
+      <button class="decrease" (click)="changeQuantity(cartItem.item, -1)">
+        -
+      </button>
+      <span>{{ cartItem.quantity }}</span>
+      <button class="increase" (click)="changeQuantity(cartItem.item, 1)">
+        +
+      </button>
+    </div>
+
+    <button class="delete-btn" (click)="removeItem(cartItem.item)">❌</button>
+  </div>
+</div>
+
+<ng-template #emptyCart>
+  <p>Your Cart is Empty</p>
+</ng-template>
+
+<div class="total" *ngIf="cartItems.length > 0">
+  <div id="cartTotal">Total: {{ cartTotal }} GEL</div>
+  <button id="clearCart" (click)="clearCart()">Clear Cart</button>
+  <button id="checkout" (click)="openCheckoutPopup()">Checkout</button>
+</div>
+
+<div
+  class="checkout-popup"
+  *ngIf="checkoutPopupVisible"
+  (click)="closeCheckoutPopup($event)"
+>
+  <div class="checkout-popup-content">
+    <h2>How would you like to receive your order?</h2>
+    <button class="pickup-button" (click)="showPickupOptions()">Pickup</button>
+    <button class="delivery-button" (click)="showDeliveryAddress()">
+      Delivery
+    </button>
+
+    <div
+      class="delivery-address"
+      [style.display]="deliveryAddressVisible ? 'block' : 'none'"
+    >
+      <label for="address">Deliver to:</label>
+      <textarea
+        id="address"
+        rows="4"
+        cols="50"
+        [(ngModel)]="deliveryAddressInput"
+      ></textarea>
+    </div>
+
+    <p *ngIf="deliveryMessage">{{ deliveryMessage }}</p>
+    <p *ngIf="checkoutMessage" class="error-message">{{ checkoutMessage }}</p>
+
+    <button class="save-button" (click)="saveCheckoutInfo()">Save</button>
+  </div>
+</div>
+
+<div
+  class="payment-popup"
+  *ngIf="paymentPopupVisible"
+  (click)="closeCheckoutPopup($event)"
+>
+  <div class="payment-popup-content">
+    <h2>Payment Information</h2>
+    <form>
+      <div class="form-group">
+        <label for="cardNumber">Card Number:</label>
+        <input
+          type="text"
+          id="cardNumber"
+          name="cardNumber"
+          (input)="formatCardNumber($event)"
+          maxlength="19"
+        />
+      </div>
+      <div class="form-group">
+        <label for="expiryDate">Expiry Date (MM/YY):</label>
+        <input
+          type="text"
+          id="expiryDate"
+          name="expiryDate"
+          placeholder="MM/YY"
+          (input)="formatExpiryDate($event)"
+          maxlength="5"
+        />
+      </div>
+      <div class="form-group">
+        <label for="cvv">CVV:</label>
+        <input
+          type="text"
+          id="cvv"
+          name="cvv"
+          maxlength="3"
+          (input)="restrictToNumbers($event)"
+        />
+      </div>
+      <button
+        type="button"
+        (click)="startPaymentProcess()"
+        [disabled]="isPaymentLoading"
+      >
+        Pay {{ cartTotal }} GEL
+      </button>
+      <p *ngIf="paymentError" class="error-message">{{ paymentError }}</p>
+    </form>
+  </div>
+</div>
+
+<div
+  #fullScreenOverlay
+  class="full-screen-overlay"
+  *ngIf="isPaymentProcessing || paymentSuccessful"
+>
+  <div #paymentProcessingDiv class="payment-processing">
+    <div *ngIf="!paymentSuccessful">
+      <div class="loading-icon"></div>
+      <p>Loading...</p>
+    </div>
+    <div *ngIf="paymentSuccessful">
+      <div class="checkmark-large"></div>
+      <p class="payment-success-text">Payment was successful!</p>
+      <p class="thank-you-text">Thank you for your order.</p>
+    </div>
+  </div>
+</div>

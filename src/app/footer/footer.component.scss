@@ -1,0 +1,124 @@
+@use "sass:color";
+* {
+  font-family: "Questrial", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-padding-top: 4rem;
+  scroll-behavior: smooth;
+  list-style: none;
+  text-decoration: none;
+}
+
+$mainColor: rgba(165, 42, 42, 0.801);
+$secondColor: #edeae3;
+$bgColor: #fff;
+$textColor: rgb(12, 12, 12);
+$boxSadow: 2px 2px 10px 4px rgb(14 55 54 / 15%);
+$hoverColor: rgb(121, 18, 18);
+$fontSize: 1rem;
+$chat-primary: rgba(165, 42, 42);
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: $textColor;
+}
+@mixin flexCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@mixin btnHover {
+  background-color: $mainColor;
+  border-radius: 0.2rem;
+  transition: 0.2s all linear;
+  :hover {
+    color: $hoverColor;
+  }
+}
+
+section {
+  padding: 80px 30px;
+  background-color: rgb(245, 238, 242);
+}
+
+button {
+  padding: 13px 40px;
+  border-radius: 0.3rem;
+  border-color: $secondColor;
+  background: $mainColor;
+  font-weight: 900;
+  a {
+    color: $secondColor;
+  }
+}
+.footer {
+  border-top: 1px solid #ccc3c3;
+  padding-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, auto));
+  gap: 2.5rem;
+  place-items: center;
+  .footer-box {
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: $fontSize;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    li {
+      a {
+        color: $textColor;
+      }
+      :hover {
+        color: $mainColor;
+      }
+    }
+  }
+  .social {
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+
+    a {
+      .bx {
+        font-size: 24px;
+        color: $textColor;
+        padding: 10px;
+        background: $mainColor;
+        border-radius: 0.2rem;
+      }
+      :hover {
+        background: $mainColor;
+        background-color: #dfc5a5;
+      }
+    }
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+
+    span {
+      display: flex;
+    }
+    i {
+      font-size: 20px;
+      margin-right: 1rem;
+    }
+  }
+}
+
+.copyright {
+  padding: 20px;
+  text-align: center;
+  background-color: $mainColor;
+}

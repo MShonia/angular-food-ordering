@@ -1,0 +1,89 @@
+<header>
+  <h1>Yammy Food</h1>
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Home</a
+        >
+      </li>
+
+      <li><a routerLink="/menu" routerLinkActive="active">Menu</a></li>
+
+      <li><a routerLink="/cart" routerLinkActive="active">Cart</a></li>
+
+      <li *ngIf="!authService.isUserLoggedIn()">
+        <a routerLink="/signin" routerLinkActive="active" class="auth-button"
+          >Login</a
+        >
+      </li>
+      <li *ngIf="authService.isUserLoggedIn()">
+        <a routerLink="/profile" routerLinkActive="active" class="auth-button"
+          >Profile</a
+        >
+      </li>
+      <li *ngIf="authService.isUserLoggedIn()">
+        <button (click)="signOut()" class="auth-button">Sign Out</button>
+      </li>
+    </ul>
+
+    <button class="burger" (click)="toggleMenu()">☰</button>
+
+    <div class="mobile-menu" [class.open]="isMenuOpen">
+      <ul>
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="toggleMenu()"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a routerLink="/menu" routerLinkActive="active" (click)="toggleMenu()"
+            >Menu</a
+          >
+        </li>
+        <li>
+          <a routerLink="/cart" routerLinkActive="active" (click)="toggleMenu()"
+            >Cart ({{ cartItemCount$ | async }})</a
+          >
+        </li>
+
+        <li *ngIf="authService.isUserLoggedIn()">
+          <a
+            routerLink="/profile"
+            routerLinkActive="active"
+            (click)="toggleMenu()"
+            class="auth-button"
+            >Profile</a
+          >
+        </li>
+        <li *ngIf="!authService.isUserLoggedIn()">
+          <a
+            routerLink="/signin"
+            routerLinkActive="active"
+            (click)="toggleMenu()"
+            class="auth-button"
+            >Login</a
+          >
+        </li>
+        <li *ngIf="authService.isUserLoggedIn()">
+          <button (click)="signOut()" class="auth-button">Sign Out</button>
+        </li>
+      </ul>
+      <button class="close-nav" (click)="toggleMenu()">&times;</button>
+    </div>
+  </nav>
+
+  <div class="header-icon">
+    <a routerLink="/cart" class="cart-icon">
+      <i class="bx bx-cart-alt"></i>
+      <span>{{ cartItemCount$ | async }}</span>
+    </a>
+  </div>
+</header>
